@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Знайомство із Сонячною системою</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #000;
+      font-family: 'Crimson Text', Georgia, serif;
+      color: #e8d5a3;
+      min-height: 100vh;
+    }
+
+    /* ========== ГОЛОВНА ТАБЛИЦЯ ========== */
+    table.main-table {
+      width: 100%;
+      border: none;
+      border-collapse: collapse;
+      background: #000;
+    }
+
+    table.main-table td {
+      border: none;
+      vertical-align: top;
+      padding: 0;
+    }
+
+    /* ===== ЛІВИЙ СТОВПЕЦЬ — 15% ===== */
+    td.col-left {
+      width: 15%;
+      background: #000;
+    }
+
+    /* ===== ПРАВИЙ СТОВПЕЦЬ — 85% ===== */
+    td.col-right {
+      width: 85%;
+    }
+
+    /* ========== ШАПКА (рядок 1, права комірка) ========== */
+    td.header-cell {
+      text-align: center;
+      padding: 32px 24px 28px;
+      background: radial-gradient(ellipse at center, #0d0d2b 0%, #000 70%);
+      border-bottom: 1px solid #2a2a5a;
+    }
+
+    td.header-cell h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.4rem, 3vw, 2.6rem);
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      line-height: 1.25;
+      background: linear-gradient(135deg, #ffd700 0%, #ffe87c 40%, #c8960c 80%, #ffd700 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: none;
+      margin-bottom: 6px;
+    }
+
+    td.header-cell p.subtitle {
+      font-size: 0.95rem;
+      color: #6a82b0;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-style: italic;
+    }
+
+    /* ========== ЗОБРАЖЕННЯ ВСЕСВІТУ (ліва верхня комірка) ========== */
+    td.universe-cell {
+      background: #000;
+      padding: 0;
+      vertical-align: top;
+    }
+
+    .universe-img-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1.15;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .universe-img-wrap svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ========== НАВІГАЦІЙНА ПАНЕЛЬ (ліва нижня комірка) ========== */
+    td.nav-cell {
+      background: linear-gradient(180deg, #020210 0%, #050520 100%);
+      padding: 12px 6px;
+      vertical-align: top;
+      border-right: 1px solid #1a1a4a;
+    }
+
+    .nav-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-item {
+      display: block;
+      text-decoration: none;
+      text-align: center;
+      padding: 7px 4px 5px;
+      border-radius: 6px;
+      border: 1px solid #1c1c3a;
+      background: rgba(10, 10, 40, 0.6);
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+
+    .nav-item:hover {
+      border-color: #ffd700;
+      background: rgba(30, 20, 5, 0.85);
+      transform: translateX(3px);
+    }
+
+    .nav-item svg.planet-icon {
+      display: block;
+      margin: 0 auto 3px;
+      width: 36px;
+      height: 36px;
+    }
+
+    .nav-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.58rem;
+      letter-spacing: 0.05em;
+      color: #c8b06a;
+      text-transform: uppercase;
+    }
+
+    .nav-item:hover .nav-label {
+      color: #ffd700;
+    }
+
+    /* ========== КОНТЕНТ (права нижня комірка) ========== */
+    td.content-cell {
+      padding: 32px 40px;
+      background: radial-gradient(ellipse at 20% 20%, #06061a 0%, #000 60%);
+    }
+
+    .content-inner h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: #ffd700;
+      margin-bottom: 16px;
+      letter-spacing: 0.06em;
+    }
+
+    .content-inner p {
+      font-size: 1.1rem;
+      line-height: 1.85;
+      color: #cfc09a;
+      margin-bottom: 18px;
+    }
+
+    /* Сітка планет на головній сторінці */
+    .planets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 20px;
+      margin-top: 28px;
+    }
+
+    .planet-card {
+      text-align: center;
+      padding: 14px 8px;
+      border: 1px solid #1e1e42;
+      border-radius: 10px;
+      background: rgba(8, 8, 28, 0.7);
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: block;
+    }
+
+    .planet-card:hover {
+      border-color: #ffd700;
+      background: rgba(30, 25, 5, 0.85);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(255, 215, 0, 0.15);
+    }
+
+    .planet-card svg {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 8px;
+    }
+
+    .planet-card .pname {
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      color: #c8b06a;
+      text-transform: uppercase;
+    }
+
+    .planet-card:hover .pname { color: #ffd700; }
+
+    .intro-text {
+      margin-top: 24px;
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: #b8a882;
+    }
+
+    .stars-decoration {
+      color: #ffd70055;
+      font-size: 1.2rem;
+      letter-spacing: 0.5em;
+      margin: 10px 0 20px;
+    }
+  </style>
+</head>
+<body>
+
+<table class="main-table">
+  <!-- ======= РЯДОК 1 ======= -->
+  <tr>
+    <!-- Ліва комірка: зображення Всесвіту -->
+    <td class="col-left universe-cell">
+      <div class="universe-img-wrap">
+        <!-- SVG зображення Всесвіту (зоряне небо з туманністю) -->
+        <svg viewBox="0 0 200 230" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="nebula1" cx="50%" cy="45%" r="55%">
+              <stop offset="0%" stop-color="#1a0533" stop-opacity="0.9"/>
+              <stop offset="60%" stop-color="#050015" stop-opacity="0.6"/>
+              <stop offset="100%" stop-color="#000000" stop-opacity="1"/>
+            </radialGradient>
+            <radialGradient id="nebula2" cx="70%" cy="30%" r="40%">
+              <stop offset="0%" stop-color="#001a33" stop-opacity="0.7"/>
+              <stop offset="100%" stop-color="transparent" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#7b2fff" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="transparent"/>
+            </radialGradient>
+          </defs>
+          <rect width="200" height="230" fill="#000010"/>
+          <ellipse cx="100" cy="110" rx="90" ry="90" fill="url(#nebula1)"/>
+          <ellipse cx="130" cy="70" rx="70" ry="50" fill="url(#nebula2)"/>
+          <ellipse cx="90" cy="120" rx="55" ry="55" fill="url(#glow)"/>
+
+          <!-- Зірки -->
+          <g fill="white" opacity="0.9">
+            <circle cx="12" cy="8" r="0.8"/><circle cx="35" cy="18" r="0.5"/>
+            <circle cx="60" cy="5" r="1"/><circle cx="85" cy="22" r="0.6"/>
+            <circle cx="110" cy="10" r="0.9"/><circle cx="145" cy="4" r="0.5"/>
+            <circle cx="170" cy="15" r="0.8"/><circle cx="190" cy="30" r="0.6"/>
+            <circle cx="5" cy="40" r="0.7"/><circle cx="25" cy="55" r="0.4"/>
+            <circle cx="155" cy="35" r="1.1"/><circle cx="180" cy="50" r="0.5"/>
+            <circle cx="10" cy="80" r="0.6"/><circle cx="195" cy="75" r="0.8"/>
+            <circle cx="15" cy="120" r="0.5"/><circle cx="190" cy="110" r="0.7"/>
+            <circle cx="8" cy="160" r="0.9"/><circle cx="185" cy="145" r="0.5"/>
+            <circle cx="30" cy="185" r="0.6"/><circle cx="165" cy="180" r="0.8"/>
+            <circle cx="50" cy="210" r="0.5"/><circle cx="140" cy="220" r="0.7"/>
+            <circle cx="100" cy="225" r="0.4"/><circle cx="75" cy="200" r="0.6"/>
+            <circle cx="125" cy="195" r="0.5"/>
+          </g>
+
+          <!-- Яскраві зірки -->
+          <g fill="#ffe87c">
+            <circle cx="40" cy="60" r="1.5" opacity="0.9"/>
+            <circle cx="160" cy="100" r="1.3" opacity="0.8"/>
+            <circle cx="70" cy="170" r="1.4" opacity="0.85"/>
+            <circle cx="130" cy="50" r="1.2" opacity="0.7"/>
+            <circle cx="90" cy="30" r="1" opacity="0.9"/>
+          </g>
+
+          <!-- Центральна галактика -->
+          <ellipse cx="100" cy="115" rx="38" ry="16" fill="#2a0a5a" opacity="0.5"/>
+          <ellipse cx="100" cy="115" rx="20" ry="8" fill="#6a3aaa" opacity="0.4"/>
+          <circle cx="100" cy="115" r="5" fill="#ffd0ff" opacity="0.3"/>
+
+          <!-- Текст -->
+          <text x="100" y="220" text-anchor="middle" font-family="serif" font-size="8" fill="#6a5a8a" opacity="0.8">ВСЕСВІТ</text>
+        </svg>
+      </div>
+    </td>
+
+    <!-- Права комірка: назва сайту -->
+    <td class="col-right header-cell">
+      <h1>Знайомство із Сонячною системою</h1>
+      <p class="subtitle">Подорож крізь простори космосу</p>
+    </td>
+  </tr>
+
+  <!-- ======= РЯДОК 2 ======= -->
+  <tr>
+    <!-- Ліва комірка: навігаційна панель -->
+    <td class="col-left nav-cell">
+      <nav class="nav-panel">
+
+        <!-- Сонце -->
+        <a href="sun.html" class="nav-item">
+          <svg class="planet-icon" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="13" fill="#ffd700" opacity="0.95"/>
+            <circle cx="20" cy="20" r="10" fill="#ffb300"/>
+            <circle cx="16" cy="17" r="3" fill="#ff8c00" opacity="0.5"/>
+            <!-- промені -->
+            <g stroke="#ffd700" stroke-width="1.2" opacity="0.7">
+              <line x1="20" y1="4" x2="20" y2="1"/>
+              <line x1="20" y1="36" x2="20" y2="39"/>
+              <line x1="4" y1="20" x2="1" y2="20"/>
+              <line x1="36" y1="20" x2="39" y2="20"/>
+              <line x1="8.7" y1="8.7" x2="6.5" y2="6.5"/>
+              <line x1="31.3" y1="31.3" x2="33.5" y2="33.5"/>
+              <line x1="31.3" y1="8.7" x2="33.5" y2="6.5"/>
+              <line x1="8.7" y1="31.3" x2="6.5" y2="33.5"/>
+            </g>
+          </svg>
+          <span class="nav-label">Сонце</span>
+        </a>
+
+        <!-- Меркурій -->
+        <a href="mercury.html" class="nav-item">
+          <svg class="planet-icon" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="9" fill="#8c7a6b"/>
+            <circle cx="16" cy="16" r="2.5" fill="#6b5a4a" opacity="0.6"/>
+            <circle cx="23" cy="23" r="1.5" fill="#6b5a4a" opacity="0.5"/>
+            <circle cx="22" cy="15" r="1" fill="#6b5a4a" opacity="0.4"/>
+          </svg>
+          <span class="nav-label">Меркурій</span>
+        </a>
+
+        <!-- Венера -->
+        <a href="venus.html" class="nav-item">
+          <svg class="planet-icon" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="11" fill="#e8c06a"/>
+            <circle cx="20" cy="20" r="9" fill="#d4a840" opacity="0.7"/>
+            <ellipse cx="17" cy="17" rx="5" ry="2" fill="#f0d080" opacity="0.4" transform="rotate(-20 17 17)"/>
+            <ellipse cx="23" cy="24" rx="4" ry="1.5" fill="#b8880a" opacity="0.3" transform="rotate(15 23 24)"/>
+          </svg>
+          <span class="nav-label">Венера</span>
+        </a>
+
+        <!-- Земля -->
+        <a href="earth.html" class="nav-item">
+          <svg class="planet-icon" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="11" fill="#1a5fa8"/>
+            <ellipse cx="17" cy="16" rx="5" ry="3.5" fill="#2d8a3a" opacity="0.85"/>
+            <ellipse cx="24" cy="22" rx="4" ry="3" fill="#2d8a3a" opacity="0.8"/>
+            <ellipse cx="16" cy="25" rx="2" ry="1.5" fill="#2d8a3a" opacity="0.7"/>
+            <circle cx="20" cy="20" r="11" fill="none" stroke="#4ab8ff" stroke-width="0.5" opacity="0.4"/>
+          </svg>
+          <span class="nav-label">Земля</span>
+        </a>
+
+        <!-- Марс -->
+        <a href="mars.html" class="nav-item">
+          <svg class="planet-icon" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="10" fill="#c0392b"/>
+            <circle cx="20" cy="20" r="8" fill="#a93226" opacity="0.8"/>
+            <circle cx="16" cy="15" r="2" fill="#8a2720" opacity="0.5"/>
+            <ellipse cx="22" cy="13" rx="3" ry="1.5" fill="#e8e8ff" opacity="0.6"/>
+          </svg>
+          <span class="nav-label">Марс</span>
+        </a>
+
+        <!-- Юпітер -->
+        <a href="jupiter.html" class="nav-item">
+          <svg class="planet-icon" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="13" fill="#c8a06a"/>
+            <ellipse cx="20" cy="16" rx="13" ry="2" fill="#a07840" opacity="0.5"/>
+            <ellipse cx="20" cy="20" rx="13" ry="1.5" fill="#8a6030" opacity="0.5"/>
+            <ellipse cx="20" cy="24" rx="13" ry="2" fill="#a07840" opacity="0.45"/>
+            <circle cx="14" cy="22" r="3" fill="#c04020" opacity="0.7"/>
+          </svg>
+          <span class="nav-label">Юпітер</span>
+        </a>
+
+        <!-- Сатурн -->
+        <a href="saturn.html" class="nav-item">
+          <svg class="planet-icon" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="20" cy="22" rx="18" ry="4" fill="none" stroke="#c8a040" stroke-width="2.5" opacity="0.7"/>
+            <circle cx="20" cy="20" r="10" fill="#c8a878"/>
+            <ellipse cx="20" cy="18" rx="10" ry="1.5" fill="#a08050" opacity="0.4"/>
+            <ellipse cx="20" cy="22" rx="10" ry="1.5" fill="#a08050" opacity="0.4"/>
+          </svg>
+          <span class="nav-label">Сатурн</span>
+        </a>
+
+        <!-- Уран -->
+        <a href="uranus.html" class="nav-item">
+          <svg class="planet-icon" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="20" cy="20" rx="16" ry="5" fill="none" stroke="#7de0e0" stroke-width="2" opacity="0.5"/>
+            <circle cx="20" cy="20" r="10" fill="#7de0d8"/>
+            <ellipse cx="20" cy="17" rx="10" ry="2" fill="#a0f0f0" opacity="0.3"/>
+          </svg>
+          <span class="nav-label">Уран</span>
+        </a>
+
+        <!-- Нептун -->
+        <a href="neptune.html" class="nav-item">
+          <svg class="planet-icon" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="10" fill="#1a4fc8"/>
+            <ellipse cx="20" cy="17" rx="8" ry="2" fill="#4080ff" opacity="0.4"/>
+            <ellipse cx="18" cy="23" rx="5" ry="1.5" fill="#80b0ff" opacity="0.35"/>
+          </svg>
+          <span class="nav-label">Нептун</span>
+        </a>
+
+        <!-- Плутон -->
+        <a href="pluto.html" class="nav-item">
+          <svg class="planet-icon" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="20" cy="20" r="7" fill="#7a6a5a"/>
+            <circle cx="17" cy="17" r="2.5" fill="#f0e8d0" opacity="0.5"/>
+            <circle cx="20" cy="20" r="7" fill="none" stroke="#5a4a3a" stroke-width="0.5" opacity="0.5"/>
+          </svg>
+          <span class="nav-label">Плутон</span>
+        </a>
+
+        <!-- На головну -->
+        <a href="index.html" class="nav-item" style="border-color:#2a2a5a; margin-top:4px;">
+          <svg class="planet-icon" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="20,6 34,22 27,22 27,34 13,34 13,22 6,22" fill="#ffd700" opacity="0.8"/>
+          </svg>
+          <span class="nav-label" style="color:#ffd700;">На головну</span>
+        </a>
+
+      </nav>
+    </td>
+
+    <!-- Права комірка: контент головної сторінки -->
+    <td class="col-right content-cell">
+      <div class="content-inner">
+        <h2>Ласкаво просимо до Сонячної системи</h2>
+        <div class="stars-decoration">✦ ✦ ✦ ✦ ✦</div>
+
+        <p>
+          Сонячна система — це зоряна система, що складається з центральної зорі Сонця та всіх природних космічних
+          об'єктів, які обертаються навколо неї: восьми планет, їхніх супутників, карликових планет,
+          астероїдів, комет та інших малих тіл.
+        </p>
+
+        <p>
+          Вік Сонячної системи становить приблизно <strong style="color:#ffd700;">4,6 мільярда років</strong>.
+          Вона утворилась із великої хмари газу та пилу — сонячної туманності — в результаті
+          її гравітаційного стискання.
+        </p>
+
+        <!-- Сітка планет на головній -->
+        <div class="planets-grid">
+
+          <a href="sun.html" class="planet-card">
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="20" fill="#ffd700"/>
+              <circle cx="32" cy="32" r="16" fill="#ffb300"/>
+              <circle cx="26" cy="27" r="5" fill="#ff8c00" opacity="0.4"/>
+              <g stroke="#ffd700" stroke-width="2" opacity="0.6">
+                <line x1="32" y1="6" x2="32" y2="1"/><line x1="32" y1="58" x2="32" y2="63"/>
+                <line x1="6" y1="32" x2="1" y2="32"/><line x1="58" y1="32" x2="63" y2="32"/>
+                <line x1="13" y1="13" x2="9" y2="9"/><line x1="51" y1="51" x2="55" y2="55"/>
+                <line x1="51" y1="13" x2="55" y2="9"/><line x1="13" y1="51" x2="9" y2="55"/>
+              </g>
+            </svg>
+            <div class="pname">Сонце</div>
+          </a>
+
+          <a href="mercury.html" class="planet-card">
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="14" fill="#8c7a6b"/>
+              <circle cx="26" cy="26" r="4" fill="#6b5a4a" opacity="0.6"/>
+              <circle cx="37" cy="37" r="2.5" fill="#6b5a4a" opacity="0.5"/>
+              <circle cx="36" cy="23" r="2" fill="#6b5a4a" opacity="0.4"/>
+            </svg>
+            <div class="pname">Меркурій</div>
+          </a>
+
+          <a href="venus.html" class="planet-card">
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="17" fill="#e8c06a"/>
+              <circle cx="32" cy="32" r="14" fill="#d4a840" opacity="0.7"/>
+              <ellipse cx="27" cy="26" rx="8" ry="3" fill="#f0d080" opacity="0.4" transform="rotate(-20 27 26)"/>
+              <ellipse cx="37" cy="38" rx="6" ry="2.5" fill="#b8880a" opacity="0.3" transform="rotate(15 37 38)"/>
+            </svg>
+            <div class="pname">Венера</div>
+          </a>
+
+          <a href="earth.html" class="planet-card">
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="18" fill="#1a5fa8"/>
+              <ellipse cx="27" cy="25" rx="8" ry="5.5" fill="#2d8a3a" opacity="0.85"/>
+              <ellipse cx="38" cy="35" rx="6.5" ry="5" fill="#2d8a3a" opacity="0.8"/>
+              <ellipse cx="25" cy="40" rx="3.5" ry="2.5" fill="#2d8a3a" opacity="0.7"/>
+              <circle cx="32" cy="32" r="18" fill="none" stroke="#4ab8ff" stroke-width="0.8" opacity="0.4"/>
+            </svg>
+            <div class="pname">Земля</div>
+          </a>
+
+          <a href="mars.html" class="planet-card">
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="16" fill="#c0392b"/>
+              <circle cx="32" cy="32" r="13" fill="#a93226" opacity="0.7"/>
+              <circle cx="26" cy="24" r="3.5" fill="#8a2720" opacity="0.5"/>
+              <ellipse cx="35" cy="20" rx="5" ry="2.5" fill="#e8e8ff" opacity="0.6"/>
+            </svg>
+            <div class="pname">Марс</div>
+          </a>
+
+          <a href="jupiter.html" class="planet-card">
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="20" fill="#c8a06a"/>
+              <ellipse cx="32" cy="25" rx="20" ry="3" fill="#a07840" opacity="0.5"/>
+              <ellipse cx="32" cy="32" rx="20" ry="2.5" fill="#8a6030" opacity="0.5"/>
+              <ellipse cx="32" cy="39" rx="20" ry="3" fill="#a07840" opacity="0.45"/>
+              <circle cx="22" cy="35" r="5" fill="#c04020" opacity="0.7"/>
+            </svg>
+            <div class="pname">Юпітер</div>
+          </a>
+
+          <a href="saturn.html" class="planet-card">
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="32" cy="36" rx="30" ry="6.5" fill="none" stroke="#c8a040" stroke-width="4" opacity="0.7"/>
+              <circle cx="32" cy="32" r="16" fill="#c8a878"/>
+              <ellipse cx="32" cy="28" rx="16" ry="2.5" fill="#a08050" opacity="0.4"/>
+              <ellipse cx="32" cy="36" rx="16" ry="2.5" fill="#a08050" opacity="0.4"/>
+            </svg>
+            <div class="pname">Сатурн</div>
+          </a>
+
+          <a href="uranus.html" class="planet-card">
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="32" cy="32" rx="26" ry="8" fill="none" stroke="#7de0e0" stroke-width="3" opacity="0.5"/>
+              <circle cx="32" cy="32" r="16" fill="#7de0d8"/>
+              <ellipse cx="32" cy="27" rx="16" ry="3" fill="#a0f0f0" opacity="0.3"/>
+            </svg>
+            <div class="pname">Уран</div>
+          </a>
+
+          <a href="neptune.html" class="planet-card">
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="16" fill="#1a4fc8"/>
+              <ellipse cx="32" cy="27" rx="13" ry="3" fill="#4080ff" opacity="0.4"/>
+              <ellipse cx="29" cy="37" rx="8" ry="2.5" fill="#80b0ff" opacity="0.35"/>
+            </svg>
+            <div class="pname">Нептун</div>
+          </a>
+
+          <a href="pluto.html" class="planet-card">
+            <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="11" fill="#7a6a5a"/>
+              <circle cx="27" cy="27" r="4" fill="#f0e8d0" opacity="0.5"/>
+              <circle cx="32" cy="32" r="11" fill="none" stroke="#5a4a3a" stroke-width="0.8" opacity="0.5"/>
+            </svg>
+            <div class="pname">Плутон</div>
+          </a>
+
+        </div><!-- .planets-grid -->
+
+        <p class="intro-text">
+          Натисніть на будь-яку планету або скористайтесь навігаційною панеллю зліва,
+          щоб дізнатись більше про кожне небесне тіло нашої системи.
+        </p>
+      </div>
+    </td>
+  </tr>
+</table>
+
+</body>
+</html>
